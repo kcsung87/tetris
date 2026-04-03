@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Stack Tetris</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">ARCADE DROP SYSTEM</p>
+      <h1>Neon Stack Tetris</h1>
+      <p class="summary">
+        블록을 쌓고 지우면서 속도를 버티는 정통 테트리스입니다.
+        방향키와 스페이스로 플레이하거나 아래 터치 버튼을 사용하세요.
+      </p>
+    </section>
+
+    <section class="game-panel">
+      <aside class="sidebar">
+        <div class="card mini-card">
+          <h2>Hold</h2>
+          <canvas id="holdCanvas" width="120" height="120" aria-label="Hold piece"></canvas>
+        </div>
+
+        <div class="card stats">
+          <div>
+            <span class="label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span class="label">Lines</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div>
+            <span class="label">Level</span>
+            <strong id="level">1</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="board-frame">
+        <canvas id="gameCanvas" width="320" height="640" aria-label="Tetris board"></canvas>
+        <div id="overlay" class="overlay hidden" aria-live="polite">
+          <div class="overlay-card">
+            <p id="overlayTag" class="overlay-tag">READY</p>
+            <h2 id="overlayTitle">Neon Stack</h2>
+            <p id="overlayText">시작하려면 아래 버튼이나 Enter 키를 누르세요.</p>
+            <button id="startButton" type="button">게임 시작</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card mini-card">
+          <h2>Next</h2>
+          <canvas id="nextCanvas" width="120" height="120" aria-label="Next piece"></canvas>
+        </div>
+
+        <div class="card controls">
+          <h2>Controls</h2>
+          <ul>
+            <li><kbd>←</kbd> <span>이동</span></li>
+            <li><kbd>→</kbd> <span>이동</span></li>
+            <li><kbd>↑</kbd> <span>회전</span></li>
+            <li><kbd>↓</kbd> <span>소프트 드롭</span></li>
+            <li><kbd>Space</kbd> <span>하드 드롭</span></li>
+            <li><kbd>C</kbd> <span>홀드</span></li>
+            <li><kbd>P</kbd> <span>일시정지</span></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="touch-panel" aria-label="Touch controls">
+      <button data-action="left" type="button">◀</button>
+      <button data-action="rotate" type="button">⟳</button>
+      <button data-action="right" type="button">▶</button>
+      <button data-action="down" type="button">▼</button>
+      <button data-action="drop" type="button">DROP</button>
+      <button data-action="hold" type="button">HOLD</button>
+      <button data-action="pause" type="button">PAUSE</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
